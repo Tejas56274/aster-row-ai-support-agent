@@ -123,3 +123,7 @@ pytest: 12 passed
 ```
 
 The evaluation command is deterministic and can be rerun from a clean checkout.
+
+## License
+
+This project is licensed under the MIT License. See the `LICENSE` file for details.
