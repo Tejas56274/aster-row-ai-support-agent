@@ -41,6 +41,28 @@ keeping these contracts in application code.
 **Storage:** in-memory retrieval index and the supplied JSON order file. No
 production vector database is needed.
 
+## Project Structure
+
+```
+aster-row-ai-support-agent/
+├─ app/
+│  ├─ __init__.py          # Application package init
+│  ├─ main.py              # CLI entry point
+│  ├─ rag.py               # Retrieval logic
+│  ├─ tools.py             # Order lookup tool implementation
+│  └─ streamlit_app.py     # Streamlit UI
+├─ evaluation/
+│  ├─ __init__.py
+│  └─ run_evaluation.py    # Deterministic test suite
+├─ knowledge-base/         # Markdown documents used for retrieval
+├─ tests/                  # Pytest unit tests
+├─ requirements.txt        # Python dependencies
+└─ README.md               # Project documentation (this file)
+```
+
+The layout keeps core logic isolated from the UI and evaluation harness, making
+future extensions (e.g., swapping in an LLM generator) straightforward.
+
 ## Setup
 
 Requires Python 3.10+.
