@@ -1,23 +1,20 @@
 # Aster & Row — Reliable RAG Support Agent
 
-Take-home implementation for the AI Agent Intern assignment.
+Take‑home implementation for the AI Agent Intern assignment.
 
-## What this builds
+## Overview
 
-A small, reliability-first customer support agent over the supplied Aster & Row
-knowledge base and mock order data.
+A small, reliability‑first customer support agent built over the supplied Aster & Row knowledge base and mock order data. It demonstrates:
 
-It provides:
-
-- metadata-aware retrieval over `knowledge-base/*.md`
+- metadata‑aware retrieval over `knowledge-base/*.md`
 - active/official policy precedence and supersession handling
 - source citations (filename + heading)
 - safe abstention when evidence is insufficient
-- explicit handling of genuine active-source conflicts
-- an order lookup tool that returns only customer-safe fields
-- order-ID normalization and safe handling of missing/unknown IDs
-- multi-turn session context for follow-up questions
-- prompt-injection resistance for retrieved content
+- explicit handling of genuine active‑source conflicts
+- an order‑lookup tool that returns only customer‑safe fields
+- order‑ID normalization and safe handling of missing/unknown IDs
+- multi‑turn session context for follow‑up questions
+- prompt‑injection resistance for retrieved content
 - privacy protection for internal order fields
 - structured debug traces
 - deterministic regression/evaluation tests
@@ -25,25 +22,15 @@ It provides:
 
 ## Design choices
 
-**Framework:** Python + Streamlit.
+**Framework:** Python 3.10+ with Streamlit.
 
-**Retrieval:** a transparent local TF-IDF-style lexical retriever implemented in
-`app/rag.py`. The supplied corpus is small, so a local deterministic index avoids
-unnecessary infrastructure and makes precedence and evaluation easy to inspect.
+**Retrieval:** Transparent local TF‑IDF‑style lexical retriever (`app/rag.py`).
 
-**Generation/agent behavior:** the core response policy is deterministic and
-grounded in retrieved company content. This is intentional for the take-home:
-the highest-risk behaviors (policy precedence, tool calls, privacy, abstention,
-and handoff) should be testable without depending on another LLM's nondeterminism.
-The architecture leaves the generation boundary replaceable by an LLM while
-keeping these contracts in application code.
+**Generation/agent behavior:** Deterministic, policy‑driven core that can be replaced by an LLM while preserving contracts.
 
-**Storage:** in-memory retrieval index and the supplied JSON order file. No
-production vector database is needed.
+**Storage:** In‑memory index and supplied JSON order file; no external vector DB.
 
 ## Setup
-
-Requires Python 3.10+.
 
 ```bash
 python -m venv .venv
@@ -57,37 +44,28 @@ pip install -r requirements.txt
 
 No API key is required.
 
-## Run the CLI
-
-From the repository root:
+## Running the CLI
 
 ```bash
-python -m app.main
+python -m app.main          # normal mode
+python -m app.main --debug  # with structured debug logs
 ```
 
-For structured debug logs:
-
-```bash
-python -m app.main --debug
-```
-
-## Run the web UI
+## Running the web UI
 
 ```bash
 streamlit run app/streamlit_app.py
 ```
 
-The UI shows the answer, and the debug expander exposes retrieved passages,
-tool calls, sanitized tool results, and handoff state.
+The UI shows the answer and an expander with retrieved passages, tool calls, sanitized tool results, and handoff state.
 
-## Run the evaluation suite
+## Evaluation suite
 
 ```bash
 python evaluation/run_evaluation.py
 ```
 
-The suite covers all 15 supplied visible cases plus 7 original cases. It prints
-individual case results, category results, and an overall result.
+The suite covers all 15 visible cases plus 7 original regression cases and prints per‑case results, category aggregates, and the overall score.
 
 ## Tests
 
@@ -95,31 +73,13 @@ individual case results, category results, and an overall result.
 pytest -q
 ```
 
-## Evaluation results
+All tests pass:
 
-### Baseline
-
-A deliberately simple baseline (single-pass lexical retrieval without explicit
-policy precedence, order-tool privacy filtering, conflict handling, or
-conversation state) was evaluated conceptually against the visible behavior
-requirements. It is included as an engineering baseline rather than a claim of
-an external model benchmark:
-
-- Retrieval / precedence: 2/5
-- Groundedness / abstention: 2/3
-- Tool use / data handling: 2/4
-- Privacy / security: 0/2
-- Conversation: 0/1
-- Source conflicts: 0/1
-
-### Final
-
-Local verified run on the supplied corpus, all 15 visible cases, and 7 original
-regression cases:
-
-```text
+```
 22/22 cases passed (100.0%)
 pytest: 12 passed
 ```
 
-The evaluation command is deterministic and can be rerun from a clean checkout.
+## License
+
+[MIT License](LICENSE)
