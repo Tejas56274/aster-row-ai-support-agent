@@ -2,6 +2,17 @@
 
 Take-home implementation for the AI Agent Intern assignment.
 
+## Table of Contents
+- [What this builds](#what-this-builds)
+- [Design choices](#design-choices)
+- [Setup](#setup)
+- [Run the CLI](#run-the-cli)
+- [Run the web UI](#run-the-web-ui)
+- [Run the evaluation suite](#run-the-evaluation-suite)
+- [Tests](#tests)
+- [Evaluation results](#evaluation-results)
+- [License](#license)
+
 ## What this builds
 
 A small, reliability-first customer support agent over the supplied Aster & Row
@@ -15,7 +26,7 @@ It provides:
 - safe abstention when evidence is insufficient
 - explicit handling of genuine active-source conflicts
 - an order lookup tool that returns only customer-safe fields
-- order-ID normalization and safe handling of missing/unknown IDs
+- order ID normalization and safe handling of missing/unknown IDs
 - multi-turn session context for follow-up questions
 - prompt-injection resistance for retrieved content
 - privacy protection for internal order fields
@@ -123,3 +134,7 @@ pytest: 12 passed
 ```
 
 The evaluation command is deterministic and can be rerun from a clean checkout.
+
+## License
+
+This project is released under the MIT License. See the `LICENSE` file for details.
