@@ -1,5 +1,16 @@
 # Aster & Row — Reliable RAG Support Agent
 
+## Table of Contents
+
+- [What this builds](#what-this-builds)
+- [Design choices](#design-choices)
+- [Setup](#setup)
+- [Run the CLI](#run-the-cli)
+- [Run the web UI](#run-the-web-ui)
+- [Run the evaluation suite](#run-the-evaluation-suite)
+- [Tests](#tests)
+- [Evaluation results](#evaluation-results)
+
 Take-home implementation for the AI Agent Intern assignment.
 
 ## What this builds
@@ -121,5 +132,3 @@ regression cases:
 22/22 cases passed (100.0%)
 pytest: 12 passed
 ```
-
-The evaluation command is deterministic and can be rerun from a clean checkout.
