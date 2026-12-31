@@ -48,7 +48,7 @@ Requires Python 3.10+.
 ```bash
 python -m venv .venv
 # Windows:
-.venv\Scripts\activate
+.venv\\Scripts\\activate
 # macOS/Linux:
 source .venv/bin/activate
 
@@ -94,6 +94,15 @@ individual case results, category results, and an overall result.
 ```bash
 pytest -q
 ```
+
+The test suite validates the deterministic behavior of the agent and ensures
+future changes do not break existing functionality.
+
+## Contributing
+
+If you find bugs or have ideas for improvements, feel free to open an issue or
+submit a pull request. Please keep changes focused on readability, maintainability,
+and test coverage without altering the core security or deployment logic.
 
 ## Evaluation results
 
